@@ -1,0 +1,41 @@
+class Stack:
+    def __init__(self):
+        self.item = []
+
+    def push(self,item):
+        self.item.append(item)
+
+    def pop(self):
+        if self.is_empty():
+            return"Stack is empty"
+        return self.item.pop()
+
+    def peek(self):
+        if self.is_empty():
+            return "Stack is empty"
+        return self.item[-1]
+
+    def is_empty(self):
+        return len(self.item) == 0
+
+    def size(self):
+        return len(self.item)
+
+s = Stack()
+
+print("Is empty?", s.is_empty())
+
+for i in range(1,6):
+    s.push(i)
+
+print("Size after push",s.size())
+print("Top element", s.peek())
+
+print("Pop", s.pop())
+print("Pop", s.pop())
+print("Pop", s.pop())
+print("Pop", s.pop())
+print("Pop", s.pop())
+
+print("Is empty?", s.is_empty())
+print("Pop from empty:", s.pop())
